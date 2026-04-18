@@ -4,8 +4,8 @@
  */
 
 // ── 설정 (사용자 정보로 교체 필요) ──
-const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
-const API_KEY = 'YOUR_GOOGLE_API_KEY';
+const CLIENT_ID = '524054079128-sda8uhpe7rd7asfmkdvr28strvov5f7l.apps.googleusercontent.com';
+const API_KEY = 'AIzaSyCLrGJk8tX_zfkHXe36bZsvC3PXOJL6tDY';
 const SCOPES = 'https://www.googleapis.com/auth/drive.file'; // 저장 권한을 위해 drive.file 필요
 // ──────────────────────────────────────
 
@@ -84,14 +84,14 @@ async function downloadFromDrive(fileId) {
             fileId: fileId,
             alt: 'media',
         });
-        
+
         const blob = new Blob([new Uint8Array(response.body.length).map((_, i) => response.body.charCodeAt(i))], { type: 'application/x-hwp' });
         const metadata = await gapi.client.drive.files.get({ fileId: fileId });
         currentFileName = metadata.result.name;
-        
+
         const file = new File([blob], currentFileName, { type: 'application/x-hwp' });
         injectFileToViewer(file);
-        
+
     } catch (err) {
         console.error('[rHWP] Drive download error:', err);
         alert('드라이브에서 파일을 가져오는데 실패했습니다: ' + err.message);
@@ -106,7 +106,7 @@ function injectFileToViewer(file) {
         dt.items.add(file);
         fileInput.files = dt.files;
         fileInput.dispatchEvent(new Event('change', { bubbles: true }));
-        
+
         // 브릿지 설정: 저장 버튼 가로채기
         setupSaveBridge();
     } else {
@@ -125,20 +125,20 @@ function setupSaveBridge() {
     }
 
     // 2. File System Access API 오버라이드 (가장 확실한 방법)
-    window.showSaveFilePicker = async function(options) {
+    window.showSaveFilePicker = async function (options) {
         return {
-            createWritable: async function() {
+            createWritable: async function () {
                 return {
-                    write: async function(blob) {
+                    write: async function (blob) {
                         return saveToDrive(blob);
                     },
-                    close: async function() { return Promise.resolve(); }
+                    close: async function () { return Promise.resolve(); }
                 };
             },
             name: currentFileName
         };
     };
-    
+
     console.log('[rHWP] Save bridge established');
 }
 
@@ -154,12 +154,12 @@ async function checkAuthAndLoad() {
         const state = JSON.parse(stateStr);
         if (state.action === 'open' && state.ids && state.ids.length > 0) {
             const fileId = state.ids[0];
-            
+
             window.tokenClient.callback = async (resp) => {
                 if (resp.error) throw resp;
                 await downloadFromDrive(fileId);
             };
-            
+
             if (gapi.client.getToken() === null) {
                 window.tokenClient.requestAccessToken({ prompt: 'consent' });
             } else {
