@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개인정보처리방침 - rHWP Drive Viewer</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 20px; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2 { color: #2980b9; margin-top: 30px; }
+        .footer { margin-top: 50px; font-size: 0.9em; color: #7f8c8d; border-top: 1px solid #eee; pt: 20px; }
+    </style>
+</head>
+<body>
+    <h1>개인정보처리방침</h1>
+    <p>본 방침은 <strong>rHWP Drive Viewer</strong>(이하 '앱')의 개인정보 처리 방식을 설명합니다.</p>
+
+    <h2>1. 개인정보의 수집 및 이용</h2>
+    <p>본 앱은 사용자의 어떠한 개인정보(이름, 이메일, 연락처 등)도 수집하거나 별도의 서버로 전송하지 않습니다.</p>
+
+    <h2>2. Google Drive API 데이터 처리</h2>
+    <p>본 앱은 Google Drive API를 사용하여 사용자가 선택한 HWP/HWPX 파일을 읽고 수정하는 기능만을 수행합니다.</p>
+    <ul>
+        <li><strong>접근 범위:</strong> 사용자가 명시적으로 선택한 파일에 대해서만 접근 권한을 요청합니다 (drive.file scope).</li>
+        <li><strong>처리 방식:</strong> 모든 파일 데이터는 사용자의 웹 브라우저 메모리 내에서 WebAssembly(WASM) 기술을 통해 로컬로 처리됩니다.</li>
+        <li><strong>데이터 저장:</strong> 처리된 데이터는 외부 서버에 저장되지 않으며, 사용자가 '저장' 버튼을 누를 경우에만 Google Drive API를 통해 다시 본인의 구글 드라이브로 전송됩니다.</li>
+    </ul>
+
+    <h2>3. 제3자 제공 및 위탁</h2>
+    <p>본 앱은 수집하는 정보가 없으므로 제3자에게 정보를 제공하거나 처리를 위탁하지 않습니다.</p>
+
+    <h2>4. 쿠키 및 분석 도구</h2>
+    <p>본 앱은 사용자를 추적하기 위한 쿠키나 분석 도구(Google Analytics 등)를 사용하지 않습니다.</p>
+
+    <h2>5. 문의처</h2>
+    <p>본 방침과 관련하여 문의사항이 있으신 경우 GitHub 저장소의 Issue 레이블을 통해 문의해 주시기 바랍니다.</p>
+
+    <div class="footer">
+        최근 수정일: 2026년 4월 18일
+    </div>
+</body>
+</html>
