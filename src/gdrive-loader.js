@@ -3,10 +3,10 @@
  * 구글 드라이브 "연결할 앱" 파라미터를 처리하고 파일 읽기/저장 기능을 제공합니다.
  */
 
-// ── 설정 (사용자 정보로 교체 필요) ──
-const CLIENT_ID = '524054079128-sda8uhpe7rd7asfmkdvr28strvov5f7l.apps.googleusercontent.com';
-const API_KEY = 'AIzaSyCLrGJk8tX_zfkHXe36bZsvC3PXOJL6tDY';
-const SCOPES = 'https://www.googleapis.com/auth/drive.file'; // 저장 권한을 위해 drive.file 필요
+// ── 설정 (환경 변수 사용) ──
+const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+const API_KEY = import.meta.env.VITE_GOOGLE_API_KEY;
+const SCOPES = 'https://www.googleapis.com/auth/drive.file'; 
 // ──────────────────────────────────────
 
 let gapiInited = false;
